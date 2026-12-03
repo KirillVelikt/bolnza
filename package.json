@@ -1,0 +1,36 @@
+{
+  "name": "pai-domen-hospital-desktop",
+  "version": "0.1.0",
+  "description": "Настольное приложение PAI-DOMEN для управления городскими больницами",
+  "main": "src/main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis --x64",
+    "build:dir": "electron-builder --dir"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ru.paidomen.hospitals",
+    "productName": "PAI-DOMEN Больницы",
+    "directories": { "output": "dist" },
+    "files": ["src/**/*", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "PAI-DOMEN-Hospitals-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PAI-DOMEN Больницы"
+    }
+  }
+}
