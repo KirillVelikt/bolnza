@@ -237,6 +237,11 @@ document.querySelectorAll('[data-action="new"]').forEach(el => el.addEventListen
 $('new-hospital').addEventListener('click', () => openEditor());
 $('new-hospital-2').addEventListener('click', () => openEditor());
 $('hospital-form').addEventListener('submit', saveEditor);
+$('hospital-pro').addEventListener('change', () => {
+  const selected = $('hospital-template').value;
+  const selectedTemplate = template(selected);
+  renderTemplateSelect(selectedTemplate?.pro && !$('hospital-pro').checked ? 'classic-green' : selected, $('hospital-pro').checked);
+});
 $('close-modal').addEventListener('click', closeEditor);
 $('cancel-modal').addEventListener('click', closeEditor);
 $('hospital-search').addEventListener('input', e => renderHospitals(e.target.value));
