@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; img-src 'self' data:; style-src 'self'; script-src 'self';">
+  <title>PAI-DOMEN — Больницы</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">P</div><div><b>PAI-DOMEN</b><span>HOSPITAL WORKSPACE</span></div></div>
+      <div class="sidebar-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span>Обзор</button>
+        <button class="nav-item" data-view="hospitals"><span class="nav-icon">▦</span>Больницы</button>
+        <button class="nav-item" data-view="builder"><span class="nav-icon">◈</span>Конструктор сайтов</button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span>Файлы и документы</button>
+        <button class="nav-item" data-view="activity"><span class="nav-icon">◷</span>История действий</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-card"><span class="status-dot"></span><div><b>Локальное хранилище</b><small>Данные на этом ПК</small></div></div>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>Настройки</button>
+        <div class="sidebar-version">PAI-DOMEN Hospitals · 0.1.0</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">PAI-DOMEN / HOSPITAL MANAGEMENT</div><h1 id="page-title">Обзор</h1></div>
+        <div class="top-actions"><span class="local-pill"><i></i>Локальная рабочая область</span><button class="btn btn-primary" id="new-hospital">＋ Добавить больницу</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-panel"><div><div class="eyebrow light">ЕДИНАЯ СРЕДА УПРАВЛЕНИЯ</div><h2>Рабочее пространство городских больниц</h2><p>Организуйте больницы, сайты, фирменные материалы и документы в одном настольном приложении.</p></div><div class="welcome-symbol">✚</div></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>Всего больниц</span><strong id="stat-hospitals">0</strong><small>В локальном списке</small></article>
+          <article class="stat-card"><span>Сайты подготовлены</span><strong id="stat-sites">0</strong><small>Можно экспортировать в ZIP</small></article>
+          <article class="stat-card"><span>Файловая библиотека</span><strong id="stat-files">0</strong><small>Файлы в хранилище приложения</small></article>
+          <article class="stat-card"><span>Темы оформления</span><strong>30</strong><small>24 базовые · 6 Pro</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel"><div class="panel-head"><div><h3>Больницы</h3><p>Последние записи рабочего пространства</p></div><button class="text-btn" data-goto="hospitals">Все больницы →</button></div><div id="dashboard-hospitals" class="empty-state">Пока нет больниц. Добавь первую организацию, чтобы начать настройку сайта.</div></section>
+          <section class="panel"><div class="panel-head"><div><h3>Быстрые действия</h3><p>Основные инструменты</p></div></div><div class="quick-actions"><button data-action="new"><span>＋</span><b>Создать больницу</b><small>Карточка, адрес и отделения</small></button><button data-goto="builder"><span>◈</span><b>Настроить сайт</b><small>30 тем, адрес и предпросмотр</small></button><button data-goto="library"><span>▤</span><b>Открыть библиотеку</b><small>Документы и материалы</small></button></div></section>
+        </div>
+        <div class="notice"><b>Важно о данных</b><span>Это локальное рабочее пространство. Сведения сохраняются на этом компьютере. Подключение к серверу PAI-DOMEN и обмен с кабинетами больниц потребуют отдельного API.</span></div>
+      </section>
+
+      <section class="view" id="view-hospitals">
+        <div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="hospital-search" placeholder="Поиск по названию, городу или адресу сайта"></div><button class="btn btn-primary" id="new-hospital-2">＋ Новая больница</button></div>
+        <div id="hospital-list" class="hospital-grid"></div>
+      </section>
+
+      <section class="view" id="view-builder">
+        <div class="builder-layout">
+          <div class="panel builder-controls">
+            <div class="panel-head"><div><h3>Конструктор больницы</h3><p>Собери сайт и выбери оформление</p></div></div>
+            <label class="field-label">Выбери больницу<select id="builder-hospital"><option value="">Не выбрана</option></select></label>
+            <div class="builder-info" id="builder-info">Создай больницу в разделе «Больницы», чтобы настроить её сайт.</div>
+            <div class="template-heading"><b>Темы оформления</b><span>30 вариантов</span></div>
+            <div class="template-grid" id="template-grid"></div>
+            <button class="btn btn-primary full" id="export-site" disabled>Скачать сайт в ZIP</button>
+          </div>
+          <div class="panel preview-panel">
+            <div class="panel-head"><div><h3>Предпросмотр</h3><p>Так будет выглядеть публичная страница</p></div><span class="preview-label">LIVE PREVIEW</span></div>
+            <div class="site-preview" id="site-preview"><div class="preview-placeholder">Выбери больницу, чтобы увидеть предпросмотр её сайта.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="toolbar"><div><h2 class="section-title">Файловая библиотека</h2><p class="section-subtitle">Документы и изображения хранятся отдельно для каждой больницы</p></div><button class="btn btn-primary" id="import-files" disabled>＋ Добавить файлы</button></div>
+        <div class="panel"><div class="library-select"><label class="field-label">Больница<select id="library-hospital"><option value="">Выбери больницу</option></select></label></div><div id="file-list" class="file-list empty-state">Выбери больницу, чтобы открыть её библиотеку файлов.</div></div>
+      </section>
+
+      <section class="view" id="view-activity">
+        <div class="panel"><div class="panel-head"><div><h3>История действий</h3><p>Последние операции в локальном приложении</p></div></div><div id="activity-list" class="activity-list"></div></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="settings-grid">
+          <div class="panel"><div class="panel-head"><div><h3>Подключение к PAI-DOMEN</h3><p>Адрес сервера для будущей интеграции</p></div></div><label class="field-label">URL сервера<input id="server-url" type="url" placeholder="https://pai-domen.ru"></label><p class="helper">В этой версии адрес сохраняется как настройка. Синхронизация, авторизация и обмен медицинскими данными ещё не подключены.</p><button class="btn btn-primary" id="save-settings">Сохранить настройки</button></div>
+          <div class="panel"><div class="panel-head"><div><h3>Локальное хранение</h3><p>Данные приложения находятся в профиле Windows</p></div></div><div class="security-note"><b>Защита рабочей области</b><p>Приложение не загружает файлы на сторонний сервер. Для рабочих медицинских данных сначала настройте защищённую серверную интеграцию, разграничение прав и резервное копирование.</p></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="hospital-dialog" class="modal">
+    <form id="hospital-form" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">КАРТОЧКА ОРГАНИЗАЦИИ</div><h2 id="modal-title">Новая больница</h2></div><button type="button" class="icon-btn" id="close-modal">×</button></div>
+      <input type="hidden" id="hospital-id">
+      <div class="form-grid">
+        <label class="field-label wide">Название больницы<input id="hospital-name" required maxlength="160" placeholder="Например, Городская больница № 1"></label>
+        <label class="field-label">Город<input id="hospital-city" maxlength="100" placeholder="Северодвинск"></label>
+        <label class="field-label">Адрес страницы<input id="hospital-slug" maxlength="56" placeholder="gorodskaya-bolnitsa-1"></label>
+        <label class="field-label">Телефон<input id="hospital-phone" maxlength="50" placeholder="+7 (000) 000-00-00"></label>
+        <label class="field-label">Электронная почта<input id="hospital-email" type="email" maxlength="160" placeholder="info@hospital.ru"></label>
+        <label class="field-label wide">Адрес<input id="hospital-address" maxlength="220" placeholder="Улица, дом"></label>
+        <label class="field-label wide">Описание<textarea id="hospital-description" rows="3" maxlength="1200" placeholder="Краткая информация о больнице"></textarea></label>
+      </div>
+      <div class="form-section"><h3>Подразделения</h3><div class="form-grid"><label class="field-label wide">Информационный блок<textarea id="hospital-information" rows="2"></textarea></label><label class="field-label wide">Терапевтическое отделение<textarea id="hospital-therapy" rows="2"></textarea></label><label class="field-label wide">Инфекционное отделение<textarea id="hospital-infection" rows="2"></textarea></label></div></div>
+      <div class="form-section"><h3>Оформление и доступ</h3><div class="form-grid"><label class="field-label">Тема сайта<select id="hospital-template"></select></label><label class="field-label">Статус<select id="hospital-status"><option>Черновик</option><option>На проверке</option><option>Одобрена</option><option>Не одобрена</option></select></label><label class="check-field"><input type="checkbox" id="hospital-pro"> Разрешить темы Pro для этой больницы</label></div></div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" id="cancel-modal">Отмена</button><button class="btn btn-primary" type="submit">Сохранить больницу</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="assets-dialog" class="modal assets-modal">
+    <div class="modal-head"><div><div class="eyebrow">ФИРМЕННЫЕ МАТЕРИАЛЫ</div><h2>Логотип, печать и подпись</h2><p id="assets-hospital-name" class="section-subtitle"></p></div><button type="button" class="icon-btn" id="close-assets">×</button></div>
+    <div class="asset-grid">
+      <article class="asset-card"><h3>Логотип больницы</h3><div class="asset-preview" id="preview-logo">LOGO</div><input type="file" accept="image/png,image/jpeg" data-asset="logo"><small>Квадратная обрезка 512 × 512 px</small></article>
+      <article class="asset-card"><h3>Изображение печати</h3><div class="asset-preview" id="preview-seal">ПЕЧАТЬ</div><input type="file" accept="image/png,image/jpeg" data-asset="seal"><small>Визуальная печать для макетов и печати</small></article>
+      <article class="asset-card"><h3>Изображение подписи</h3><div class="asset-preview" id="preview-signature">ПОДПИСЬ</div><input type="file" accept="image/png,image/jpeg" data-asset="signature"><small>Графическое изображение, не КЭП</small></article>
+    </div>
+    <div class="notice warning"><b>Юридическая оговорка</b><span>Загружаемые изображения печати и подписи не являются квалифицированной электронной подписью и не подтверждают юридическую силу документа.</span></div>
+    <div class="modal-actions"><button class="btn btn-ghost" id="close-assets-bottom">Закрыть</button></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
