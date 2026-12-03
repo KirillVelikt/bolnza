@@ -160,7 +160,14 @@ async function setTemplate(id) {
   if (!h || !t) return;
   if (t.pro && !h.proEnabled) { toast('Эта тема доступна после выдачи Pro-доступа.'); return; }
   try {
-    await window.pai.saveHospital({ ...h, templateId:id });
+    await window.pai.saveHospital({
+      id:h.id, name:h.name, city:h.city, slug:h.slug, phone:h.phone, email:h.email,
+      address:h.address, description:h.description,
+      information:h.departments?.information || '',
+      therapy:h.departments?.therapy || '',
+      infection:h.departments?.infection || '',
+      templateId:id, status:h.status, proEnabled:h.proEnabled === true
+    });
     await reload();
     $('builder-hospital').value = h.id;
     renderBuilder();
