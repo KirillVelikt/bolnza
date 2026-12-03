@@ -116,7 +116,7 @@ ipcMain.handle('hospital:save', async (_event, input) => {
   if (!slug) throw new Error('Не удалось создать адрес сайта — проверь название.');
   if (store.hospitals.some(h => h.slug === slug && h.id !== id)) throw new Error('Такой адрес уже занят в локальном списке.');
   const template = templates.find(t => t.id === input?.templateId) || templates[0];
-  const proEnabled = existing?.proEnabled === true || input?.proEnabled === true;
+  const proEnabled = input?.proEnabled === true;
   if (template.pro && !proEnabled) throw new Error('Pro-тема доступна после выдачи Pro-доступа администратором.');
   const hospital = {
     ...(existing || {}),
@@ -149,6 +149,7 @@ ipcMain.handle('hospital:delete', async (_event, id) => {
   const hospital = store.hospitals.find(h => h.id === id);
   if (!hospital) return false;
   store.hospitals = store.hospitals.filter(h => h.id !== id);
+  await fs.rm(path.join(mediaRoot(), id), { recursive: true, force: true });
   addActivity(store, 'Удалена запись больницы: ' + hospital.name);
   await saveStore(store);
   return true;
